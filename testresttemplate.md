@@ -83,3 +83,33 @@ public class ViewControllerTest {
 	}
 
 }
+
+
+
+
+26th::
+
+Test case:
+@Test
+	public void testPutMethod() {
+		HttpEntity<Student> entity = new HttpEntity<Student>(new Student("15", "John", 99),headers);
+		ResponseEntity<Student> response = testRestTemplate.exchange(
+				createURLWithPort("/students"),
+				HttpMethod.PUT, entity, Student.class);
+		System.out.println(response.getBody());
+		assertEquals(HttpStatus.ACCEPTED, response.getStatusCode());
+	}
+
+Controller put method changes :
+Note : This put method will update ID and AGE.
+@PutMapping(value ="/students", consumes=MediaType.APPLICATION_JSON_VALUE)
+
+	public ResponseEntity<Student> updateStudent(@RequestBody Student student) {
+		System.out.println(student.getName());
+		if(userRepo.findByName(student.getName()).isEmpty()) {
+			return new ResponseEntity<>(student, HttpStatus.NOT_FOUND);
+		}else {
+			userRepo.save(student);
+			return new ResponseEntity<>(student, HttpStatus.ACCEPTED);
+		}
+	}
