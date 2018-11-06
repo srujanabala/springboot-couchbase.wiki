@@ -98,4 +98,12 @@
 			System.out.println("Data not found");
 			return null;
 		}		
+	}1. In repository class
+@Query(value ="SELECT WRITETIME (name) FROM mytest1 WHERE name=?0 ALLOW FILTERING")
+	Long getTimeStamp(String name); 
+
+2. In controller class
+@GetMapping("get/timestamp")
+	public Long getLastUpdatedTimeStamp(@PathVariable("name")final String name) {
+		return userRepo.getTimeStamp(name);
 	}
